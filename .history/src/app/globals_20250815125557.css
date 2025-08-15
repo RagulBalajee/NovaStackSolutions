@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* --- LIGHT THEME (Original) --- */
+  :root {
+    --background: 220 60% 97%; /* Lighter, slightly desaturated blue-ish white */
+    --foreground: 220 25% 25%; /* Dark desaturated blue */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 220 25% 25%; /* Dark desaturated blue */
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 220 25% 25%; /* Dark desaturated blue */
+    --primary: 210 90% 50%; /* Vibrant, modern blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --secondary: 220 30% 92%; /* Light grey-blue */
+    --secondary-foreground: 220 25% 35%; /* Darker grey-blue */
+    --muted: 220 30% 92%; /* Light grey-blue */
+    --muted-foreground: 220 20% 55%; /* Softer grey-blue */
+    --accent: 340 90% 60%; /* Vibrant Pink/Rose */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 85%; /* Soft blue-grey border */
+    --input: 220 20% 90%; /* Slightly lighter input background */
+    --ring: 210 90% 55%; /* Primary color for focus rings */
+    --radius: 0.5rem;
+  }
+
+  /* --- DARK THEME (Refined Slate Palette) --- */
+  .dark {
+    --background: 222 22% 11%;      /* slate-900 */
+    --foreground: 220 14% 96%;      /* slate-50 */
+    --card: 224 22% 15%;            /* Slightly lighter than slate-900 */
+    --card-foreground: 220 14% 96%;  /* slate-50 */
+    --popover: 222 22% 11%;         /* slate-900 */
+    --popover-foreground: 220 14% 96%; /* slate-50 */
+    --primary: 210 90% 50%;         /* Kept original vibrant blue */
+    --primary-foreground: 0 0% 100%; /* Kept original white */
+    --secondary: 215 28% 17%;       /* slate-800 */
+    --secondary-foreground: 220 13% 91%; /* slate-200 */
+    --muted: 215 28% 17%;           /* slate-800 */
+    --muted-foreground: 215 20% 65%; /* slate-400 */
+    --accent: 340 90% 60%;          /* Kept original vibrant pink/rose */
+    --accent-foreground: 0 0% 100%;  /* Kept original white */
+    --destructive: 0 63% 31%;        /* Darker red */
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;          /* slate-800 */
+    --input: 215 28% 17%;           /* slate-800 */
+    --ring: 210 90% 55%;            /* Kept original primary for rings */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animation keyframes */
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-down {
+    animation: fade-in-down 0.7s ease-out both;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.7s ease-out both;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out both;
+  }
+
+  .animation-delay-900 {
+    animation-delay: 0.9s;
+  }
+
+  .lift-on-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+  }
+
+  .lift-on-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -20px rgba(59, 130, 246, 0.35);
+  }
+
+  /* Animated gradient text */
+  .animated-gradient-text {
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-move 6s ease-in-out infinite alternate;
+  }
+
+  /* Perspective helper for subtle 3D effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  /* Tilt and glow hover effects */
+  .tilt-on-hover {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+    transform-style: preserve-3d;
+  }
+
+  .tilt-on-hover:hover {
+    transform: translateY(-4px) rotateX(1deg) rotateY(-1.25deg);
+  }
+
+  .hover-glow {
+    transition: box-shadow 300ms ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 24px 60px -30px rgba(236, 72, 153, 0.45); /* accent glow */
+  }
+
+  /* Animated gradient border using CSS masking (safe fallback keeps normal border) */
+  .gradient-border {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from 180deg,
+      hsl(var(--primary)) 0deg,
+      hsl(var(--accent)) 120deg,
+      hsl(var(--primary)) 240deg,
+      hsl(var(--accent)) 360deg);
+    animation: spin 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+    z-index: 0;
+  }
+
+  .gradient-border > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Animated underline for links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    transition: transform 220ms ease;
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+/* Global animated background overlay */
+.global-animated-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -10;
+  background:
+    radial-gradient(800px 800px at 10% 20%, hsl(var(--primary) / 0.08), transparent 60%),
+    radial-gradient(700px 700px at 90% 15%, hsl(var(--accent) / 0.08), transparent 60%),
+    radial-gradient(900px 900px at 50% 90%, hsla(215, 28%, 17%, 0.2), transparent 60%);
+  animation: bg-drift 40s ease-in-out infinite alternate;
+}
+
+/* Animated gradient background utility */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(120deg,
+    hsl(var(--primary) / 0.12),
+    hsl(var(--accent) / 0.12),
+    hsl(var(--secondary) / 0.12),
+    hsl(var(--primary) / 0.12)
+  );
+  background-size: 300% 300%;
+  animation: gradient-shift 18s ease infinite;
+}
+
+/* Focus glow for inputs/textareas */
+.focus-glow {
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+.focus-glow:focus {
+  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.18), 0 0 0 1px hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+@keyframes bg-drift {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  100% { transform: translateY(-10px) rotate(0.5deg) scale(1.02); }
+}
